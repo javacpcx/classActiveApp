@@ -1,0 +1,63 @@
+{
+  "categories": [
+    {
+      "name": "語文",
+      "subCategories": [
+        {
+          "description": "國文課程，包含詩詞、文言文與現代文閱讀。",
+          "name": "國文"
+        },
+        {
+          "description": "英文課程，著重於聽說讀寫的綜合能力。",
+          "name": "英文"
+        },
+        {
+          "description": "日文初階課程，基礎五十音與簡單會話。",
+          "name": "日文"
+        },
+        {
+          "description": "法語課程。",
+          "name": "法語"
+        }
+      ]
+    },
+    {
+      "name": "數學",
+      "subCategories": [
+        {
+          "description": "基礎代數與方程式運算。",
+          "name": "代數"
+        },
+        {
+          "description": "平面與立體幾何概念與計算。",
+          "name": "幾何"
+        },
+        {
+          "description": "機率分佈與統計方法應用。",
+          "name": "機率統計"
+        },
+        {
+          "description": "組合數學",
+          "name": "組合數學"
+        }
+      ]
+    },
+    {
+      "name": "自然",
+      "subCategories": [
+        {
+          "description": "基礎力學、電學與光學實驗。",
+          "name": "物理"
+        },
+        {
+          "description": "化學反應、元素週期與實驗操作。",
+          "name": "化學"
+        },
+        {
+          "description": "細胞、遺傳與生態系統入門。",
+          "name": "生物"
+        }
+      ]
+    }
+  ]
+}

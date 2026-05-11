@@ -1,0 +1,180 @@
+/* 最外層容器，自適應寬度 */
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* 籤筒動畫容器 */
+.lottery-box {
+  margin: 1rem auto;
+  padding: 1.5rem;
+  border: 4px dashed #d2691e;
+  border-radius: 20px;
+  background: #fff8e7;
+  max-width: 600px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 按鈕樣式 */
+#drawButton,
+#redrawButton,
+#saveImageButton {
+  font-size: 1.1rem;
+  margin: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #ffb347;
+  color: #fff;
+  cursor: pointer;
+  width: auto;
+  min-width: 120px;
+}
+
+/* 上方動畫文字 */
+.scrolling {
+  font-size: 1.8rem;
+  animation: scrollText 1s infinite alternate;
+  margin-bottom: 1rem;
+}
+
+@keyframes scrollText {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* 響應式支援 */
+@media screen and (max-width: 768px) {
+
+  .lottery-box,
+  .result-card {
+    padding: 1rem;
+    border-width: 2px;
+  }
+
+  .scrolling {
+    font-size: 1.5rem;
+  }
+
+  #drawButton,
+  #redrawButton,
+  #saveImageButton {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    min-width: 100px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .scrolling {
+    font-size: 1.2rem;
+  }
+
+  #drawButton,
+  #redrawButton,
+  #saveImageButton {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+    min-width: 80px;
+  }
+}
+
+/* 抽籤搖晃效果 */
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  20%,
+  60% {
+    transform: rotate(-5deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(5deg);
+  }
+}
+
+.shake {
+  animation: shake 0.6s ease-in-out;
+}
+
+/* 結果 fade in */
+.fade-in {
+  /*animation: fadeIn 6s ease-out, popIn 0.8s ease-out;*/
+  animation: fadeIn 6s ease-out, ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+
+
+/* 調整結果字體與顏色 */
+.result-card {
+  position: fixed;
+  /* ✅ 改為固定位置浮動 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  /* ✅ 高於 dimmed 背景與所有按鈕 */
+  font-size: 2.5rem;
+  color: #000 !important;
+  background-color: #f5f5f5;
+  padding: 2rem;
+  border: 2px solid #e07a5f;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 800px;
+  text-align: left;
+  word-break: break-word;
+}
+
+/* 結果展示時背景變暗 */
+body.dimmed::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+#backToGameButton {
+  float: right;
+  margin-top: 1rem;
+}

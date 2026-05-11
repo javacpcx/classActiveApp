@@ -1,0 +1,34 @@
+[
+  {
+    "period": 1,
+    "category": "數學",
+    "subCategory": "代數",
+    "description": "基礎代數與方程式運算。",
+    "time": "10:56",
+    "note": "EE"
+  },
+  {
+    "period": 2,
+    "category": "語文",
+    "subCategory": "英文",
+    "description": "英文課程，著重於聽說讀寫的綜合能力。",
+    "time": "11:00",
+    "note": "EE"
+  },
+  {
+    "period": 3,
+    "category": "數學",
+    "subCategory": "組合數學",
+    "description": "組合數學",
+    "time": "13:05",
+    "note": "GGGG"
+  },
+  {
+    "period": 4,
+    "category": "語文",
+    "subCategory": "法語",
+    "description": "法語課程。",
+    "time": "13:46",
+    "note": "DEF"
+  }
+]

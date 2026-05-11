@@ -1,0 +1,34 @@
+.dice {
+  font-size: 300px;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #333;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.dice.spin {
+  animation: spinDice 0.5s linear infinite;
+}
+
+@keyframes spinDice {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+#rollDiceBtn {
+  width: 200px;
+  height: 100px;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 15px;
+}
+

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "體驗活動課程工具",
+  "version": "2.0",
+  "description": "體驗活動課程工具 Chrome 線上應用程式，用於活動、課程管理、趣味競賽等。",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sign.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

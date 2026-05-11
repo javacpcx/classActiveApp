@@ -1,0 +1,23 @@
+#scoreboardContainer {
+    padding: 20px;
+}
+
+#scoreboardTable th,
+#scoreboardTable td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+#teamInput {
+    max-width: 200px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.btn+.btn {
+    margin-left: 5px;
+}
+
+.table-success {
+    transition: background-color 0.5s ease;
+}

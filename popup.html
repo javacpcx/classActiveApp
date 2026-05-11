@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課表系統管理</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/card.css">
+    <link rel="stylesheet" href="/css/dice.css">
+    <link rel="stylesheet" href="/css/wheel.css">
+    <link rel="stylesheet" href="/css/fireworks.css">
+    <link rel="stylesheet" href="/css/cafe.css">
+    <link rel="stylesheet" href="/css/game.css">
+    <link rel="stylesheet" href="/css/backgammon.css">
+    <link rel="stylesheet" href="/css/sign.css">
+    <link rel="stylesheet" href="/css/award.css">
+    <link rel="stylesheet" href="/css/meditbreath.css">
+    <link rel="stylesheet" href="/css/scoreboard.css">
+    <link rel="stylesheet" href="/css/stopwatch.css">
+    <link rel="stylesheet" href="/css/scratch.css">
+    <link rel="stylesheet" href="/css/print.css" media="print">
+
+</head>
+
+<body>
+    <div class="container mt-3">
+
+        <!-- 系統標題 -->
+        <nav class="navbar navbar-dark" style="background-color: #007bff; height: 80px;">
+            <a class="navbar-brand d-flex align-items-center brand-link" href="#"
+                style="display: flex; align-items: center; text-decoration: none;">
+                <img src="icons/icon48.png" width="60" height="60" class="d-inline-block align-top mr-2" alt="">
+                <div style="display: flex; flex-direction: column; justify-content: center; line-height: 1.2;">
+                    <span style="font-size: 22px; font-weight: 600;">體驗活動課程工具</span>
+                    <span class="brand-en" style="font-size: 14px; color: rgb(255, 251, 0); transition: color 1s ease;">
+                        Experiential Course Activity Toolkit
+                    </span>
+                </div>
+            </a>
+            <button id="toggle-bg" class="btn btn-outline-warning btn-sm">背景切換</button>
+        </nav>
+
+        <!-- 第一層主頁籤 -->
+        <ul class="nav nav-tabs mt-3" id="mainTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#tab-course">📅課程列表🎓</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-card">🏇活動卡🎤</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-dice">🎲擲骰子🎉</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-wheel">🍩轉輪盤🎯</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-cafe">🌍世界咖啡館☕</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-game">🦄天堂路⛳</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-backgammon">⚫五子棋⚪</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-sign">🧧抽籤詩籤🙏</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-award">🏅獎狀卡片📜</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-breath">🌬️呼吸冥想🧘</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-scoreboard">🏆計分板🏆</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-stopwatch">⏱️碼表⏱️ </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-scratch">🎯刮刮樂🎁</a>
+            </li>
+        </ul>
+
+        <!-- 主頁籤內容 -->
+        <div class="tab-content mt-3">
+
+            <!-- ===== 課程列表主頁籤 ===== -->
+            <div class="tab-pane fade show active" id="tab-course">
+
+                <!-- 第二層子頁籤 -->
+                <ul class="nav nav-pills mb-3" id="courseSubTab">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="pill" href="#course-ops">課程操作</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#course-maintain">維護</a>
+                    </li>
+                </ul>
+
+                <!-- 子頁籤內容 -->
+                <div class="tab-content">
+                    <!-- 課程操作區 -->
+                    <div class="tab-pane fade show active" id="course-ops">
+                        <!-- 課程資料操作 -->
+                        <div class="mt-3">
+                            <button id="loadJsonBtn" class="btn btn-info btn-sm">📥 讀取 JSON</button>
+                            <button id="printPdfBtn" class="btn btn-secondary btn-sm">🖨 預覽並列印 PDF</button>
+                            <button id="saveJsonBtn" class="btn btn-success btn-sm">💾 儲存 JSON</button>
+                        </div>
+                        <div class="row">
+                            <!-- 左側：新增課程 -->
+                            <div class="col-md-4 no-print">
+                                <div class="form-group">
+                                    <label for="category">大類：</label>
+                                    <select id="category" class="form-control">
+                                        <option value="">請選擇大類</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subCategory">小類：</label>
+                                    <select id="subCategory" class="form-control" disabled>
+                                        <option value="">請選擇小類</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">課程簡介：</label>
+                                    <p id="description" class="form-control-plaintext"></p>
+                                </div>
+                                <div class="form-group">
+                                    <label for="time">選擇上課時間：</label>
+                                    <input type="time" id="time" step="1800" class="form-control">
+                                </div>
+                                <!-- 左側表單多一個備註 -->
+                                <div class="form-group">
+                                    <label for="note">備註（選填）：</label>
+                                    <input id="note" class="form-control" placeholder="例如：帶畫具 / B203 教室">
+                                </div>
+
+                                <button id="addCourseBtn" class="btn btn-primary btn-block">新增課程</button>
+                            </div>
+
+                            <!-- 右側：課程列表 -->
+                            <div class="col-md-8 print-area">
+                                <h4>課程列表</h4>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>節次</th>
+                                            <th>大類</th>
+                                            <th>小類</th>
+                                            <th>時間</th>
+                                            <th>備註</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="courseList">
+                                        <!-- 動態生成的課程列表 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 維護區 -->
+                    <div class="tab-pane fade" id="course-maintain">
+                        <div class="mb-3">
+                            <button id="addNewCourse" class="btn btn-primary btn-sm">新增課程</button>
+                            <button id="loadPerCourseJson" class="btn btn-warning btn-sm">讀取 perCourse.json</button>
+                            <button id="saveToPerCourse" class="btn btn-success btn-sm">儲存為 perCourse.json</button>
+                            <button id="clearStorage" class="btn btn-danger btn-sm">清除 Storage</button>
+                            <input type="file" id="maintainFileInput" accept=".json" style="display:none;">
+                        </div>
+                        <table class="table table-bordered" id="maintainCourseList">
+                            <thead>
+                                <tr>
+                                    <th>大類</th>
+                                    <th>小類</th>
+                                    <th>簡介</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 動態生成課程維護列表 -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== 活動卡主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-card">
+                <div class="mb-2">
+                    <button id="loadCardBtn" class="btn btn-info btn-sm">讀取卡牌資料</button>
+                    <button id="editCardBtn" class="btn btn-primary btn-sm">編輯卡牌內容</button>
+                    <button id="saveCardBtn" class="btn btn-success btn-sm">儲存卡牌 JSON</button>
+                </div>
+
+                <!-- 正常模式：翻牌區 -->
+                <div id="cardNormalMode">
+                    <div id="cardContainer" class="d-flex flex-wrap gap-3"></div>
+                </div>
+
+                <!-- 編輯模式：維護表格 -->
+                <div id="cardEditMode" style="display:none;">
+                    <h5>卡牌維護</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>卡牌名稱</th>
+                                <th>內容</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cardEditTable"></tbody>
+                    </table>
+                    <button id="addNewCardBtn" class="btn btn-secondary btn-sm">新增卡牌</button>
+                </div>
+            </div>
+
+            <!-- ===== 擲骰子主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-dice">
+                <div class="dice-container d-flex align-items-center gap-3 my-3">
+                    <div id="dice1" class="dice">🎲</div>
+                    <div id="dice2" class="dice">🎲</div>
+                </div>
+                <button id="rollDiceBtn" class="btn btn-primary">投擲</button>
+            </div>
+
+            <!-- ===== 五子棋主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-backgammon">
+                <canvas id="mycanvas" width="450px" height="450px"></canvas>
+            </div>
+
+            <!-- ===== 轉輪盤主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-wheel">
+                <div class="mb-2">
+                    <button id="loadWheelBtn" class="btn btn-info btn-sm">讀取輪盤資料</button>
+                    <button id="editWheelBtn" class="btn btn-primary btn-sm">編輯輪盤內容</button>
+                    <button id="saveWheelBtn" class="btn btn-success btn-sm">儲存輪盤 JSON</button>
+                </div>
+                <!-- 正常模式 -->
+                <div id="wheelNormalMode">
+                    <div class="wheel-layout">
+                        <div class="wheel-container">
+                            <div class="wheel-arrow"></div>
+                            <canvas id="wheelCanvas" width="600" height="600"></canvas>
+                        </div>
+                        <button id="spinWheelBtn" class="btn btn-danger">🎯 發射</button>
+                    </div>
+                </div>
+                <!-- 編輯模式：維護表格 -->
+                <div id="wheelEditMode" style="display:none;">
+                    <h5>輪盤內容維護</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>選項名稱</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wheelEditTable"></tbody>
+                    </table>
+                    <button id="addNewWheelOptionBtn" class="btn btn-secondary btn-sm">新增選項</button>
+                </div>
+                <!-- 結果文字 -->
+                <p id="wheelResult" class="result-text"></p>
+            </div>
+
+            <!-- ===== 世界咖啡館主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-cafe">
+                <div class="mb-2 d-flex align-items-center gap-2">
+                    <label>行數：</label>
+                    <input type="number" id="rowCount" class="form-control" style="width:80px" value="5">
+                    <label>列數：</label>
+                    <input type="number" id="colCount" class="form-control" style="width:80px" value="5">
+                    <button id="generateSeatsBtn" class="btn btn-primary">產生座位</button>
+                    <button id="horseshoeBtn" class="btn btn-outline-warning">ㄇ字形排列</button>
+                    <button id="coffeeTableBtn" class="btn btn-outline-success">咖啡桌排列</button>
+                    <button id="scaleSelectedBtn" class="btn btn-warning">放大選中</button>
+                    <button id="resetScaleBtn" class="btn btn-secondary">還原大小</button>
+
+                    <label>標示名稱：</label>
+                    <input type="text" id="labelInput" class="form-control" style="width:150px">
+                    <button id="addLabelBtn" class="btn btn-secondary">添加</button>
+
+                    <button id="clearLabelsBtn" class="btn btn-warning">清空標示</button>
+                    <button id="shuffleSeatsBtn" class="btn btn-info">隨機排序</button>
+                    <button id="saveConfigBtn" class="btn btn-success">儲存配置</button>
+                    <button id="loadConfigBtn" class="btn btn-outline-primary">載入配置</button>
+                    <button id="printSeatsBtn" class="btn btn-outline-dark">列印座位</button>
+                </div>
+
+                <!-- 座位區域 -->
+                <div id="cafeSeatsContainer" class="cafe-seats-container"></div>
+
+                <!-- 隱藏檔案輸入 -->
+                <input type="file" id="cafeConfigFile" accept=".json" style="display:none;">
+            </div>
+
+            <!-- ===== 天堂路主頁籤 ===== -->
+            <div class="tab-pane fade" id="tab-game">
+                <button id="openSettingsBtn" class="btn btn-secondary">⚙️ 設定</button>
+                <button class="btn btn-primary mode-btn" data-mode="50">10分鐘快速版 (50格)</button>
+                <button class="btn btn-info mode-btn" data-mode="75">15分鐘中等版 (75格)</button>
+                <button class="btn btn-success mode-btn" data-mode="100">30分鐘完整版 (100格)</button>
+                <!-- 彈窗 -->
+                <div id="settingsPopup" class="popup-modal" style="display:none;">
+                    <div class="popup-content">
+                        <h4>遊戲設定</h4>
+                        <button id="openGameConfigBtn" class="btn btn-info">🎮 遊戲參數設定</button>
+                        <hr>
+                        <button id="openCardManagerBtn" class="btn btn-warning">🃏 卡牌管理</button>
+                        <hr>
+                        <button id="saveGameBtn" class="btn btn-success">💾 儲存遊戲</button>
+                        <input type="file" id="loadGameFile" style="display:none;" />
+                        <button id="loadGameBtn" class="btn btn-primary">📂 載入遊戲</button>
+                        <hr>
+                        <button id="closeSettingsBtn" class="btn btn-secondary">關閉</button>
+                    </div>
+                </div>
+
+
+                <div id="gameConfigPopup" class="card-popup" style="display:none;">
+                    <div class="card-content">
+                        <h4>遊戲參數設定</h4>
+
+                        <label>猛獸數量：</label>
+                        <input type="number" id="beastCount" class="form-control" value="3">
+
+                        <label>斷橋數量：</label>
+                        <input type="number" id="bridgeCount" class="form-control" value="3">
+
+                        <label>沙坑數量：</label>
+                        <input type="number" id="sandCount" class="form-control" value="3">
+
+                        <label>瀑布數量：</label>
+                        <input type="number" id="waterfallCount" class="form-control" value="3">
+
+                        <label>溪流數量：</label>
+                        <input type="number" id="streamCount" class="form-control" value="3">
+
+                        <hr>
+
+                        <label>猛獸退幾格：</label>
+                        <input type="number" id="beastStepBack" class="form-control" value="3">
+
+                        <label>沙坑暫停回合：</label>
+                        <input type="number" id="sandSkipTurn" class="form-control" value="2">
+
+                        <label>斷橋暫停回合：</label>
+                        <input type="number" id="bridgeSkipTurn" class="form-control" value="1">
+
+                        <hr>
+                        <button id="saveGameConfigBtn" class="btn btn-primary">✅ 確認設定</button>
+                        <button id="closeGameConfigBtn" class="btn btn-warning">關閉</button>
+                    </div>
+                </div>
+                <div id="playerSetupPopup" class="popup-modal" style="display:none;">
+                    <div class="popup-content">
+                        <h4>選擇玩家人數</h4>
+                        <select id="playerCount" class="form-select" style="width:150px;">
+                            <option value="2">2 位玩家</option>
+                            <option value="3">3 位玩家</option>
+                            <option value="4">4 位玩家</option>
+                            <option value="5">5 位玩家</option>
+                            <option value="6">6 位玩家</option>
+                        </select>
+                        <button id="confirmPlayersBtn" class="btn btn-primary mt-2">開始遊戲</button>
+                    </div>
+                </div>
+
+
+                <!-- 遊戲控制 -->
+                <div id="playerStatus" class="mt-2"></div>
+
+                <div id="gameControl" style="display:none;">
+                    <div>🎲 當前回合：<span id="currentPlayerName"></span></div>
+                    <div class="mt-2 d-flex gap-2 justify-content-center">
+                        <button id="rollGameDiceBtn" class="btn btn-success">擲骰子</button>
+                        <button id="exitGameBtn" class="btn btn-outline-danger">重新開始/退出</button>
+                    </div>
+                    <div id="diceResult" class="mt-2">骰子結果：-</div>
+                    <div class="dice-area">
+                        <span id="diceIcon1">🎲</span>
+                        <span id="diceIcon2">🎲</span>
+                    </div>
+                </div>
+
+
+
+                <div id="gameBoard" style="display:none;">
+                    <h5 id="boardTitle"></h5>
+                    <div id="boardContainer" class="board-grid"></div>
+                </div>
+
+                <div id="cardPopup" class="card-popup" style="display:none;">
+                    <div class="card-content">
+                        <h4 id="cardTitle">機會卡</h4>
+                        <p id="cardMessage">內容</p>
+                        <button id="closeCardBtn" class="btn btn-primary btn-sm">確定</button>
+                    </div>
+                </div>
+
+                <div id="cardManagerPopup" class="card-popup" style="display:none;">
+                    <div class="card-content">
+                        <h4>卡牌管理</h4>
+                        <h6>機會卡</h6>
+                        <ul id="chanceCardList" class="list-group mb-2"></ul>
+                        <button id="addChanceCardBtn" class="btn btn-sm btn-success">新增機會卡</button>
+
+                        <h6 class="mt-3">命運卡</h6>
+                        <ul id="fateCardList" class="list-group mb-2"></ul>
+                        <button id="addFateCardBtn" class="btn btn-sm btn-success">新增命運卡</button>
+
+                        <hr>
+                        <button id="saveCardList" class="btn btn-sm btn-primary mt-2">💾 儲存卡牌 JSON</button>
+                        <input type="file" id="cardFileInput" style="display:none;">
+                        <button id="loadCardList" class="btn btn-sm btn-info mt-2">📂 讀取卡牌JSON</button>
+                        <button id="closeCardManagerBtn" class="btn btn-sm btn-warning mt-2">關閉</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== 抽籤 - 心誠則靈 ===== -->
+            <div class="tab-pane fade" id="tab-sign">
+                <button id="editSignBtn" class="btn btn-primary btn-sm">編輯詩籤內容</button>
+                <div class="lottery-box" id="lotteryBox">
+                    <div class="scrolling" id="scrolling">✨✨✨</div>
+                    <button id="drawButton" class="btn btn-warning">🎲 抽籤</button>
+                </div>
+
+                <div class="result-card" id="resultCard" style="display: none;">
+                    <h4 id="lotteryId"></h4>
+                    <p id="lotteryContent"></p>
+                    <p id="lotteryInterpretation"></p>
+                    <p id="lotteryType"></p>
+                    <button id="redrawButton" class="btn btn-secondary">🔁 再抽一次</button>
+                    <button id="saveImageButton" class="btn btn-success">🖼️ 另存圖片</button>
+                    <button id="backToGameButton" class="btn btn-dark">🔙 回主畫面</button>
+
+                </div>
+
+                <!-- 編輯模式：詩籤維護表格 -->
+                <div id="signEditMode" style="display: none;">
+                    <h5>詩籤維護</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>籤詩內容</th>
+                                <th>解釋</th>
+                                <th>類別</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="signEditTable"></tbody>
+                    </table>
+                    <button id="addNewSignBtn" class="btn btn-secondary btn-sm">新增籤詩</button>
+                    <button id="saveSignBtn" class="btn btn-success btn-sm">儲存籤詩 JSON</button>
+                    <button id="loadSignBtn" class="btn btn-info btn-sm">讀取籤詩 JSON</button>
+                </div>
+
+            </div>
+
+            <!-- 獎狀卡片主頁籤 -->
+            <div class="tab-pane fade" id="tab-award">
+                <div class="award-config">
+                    <label for="awardSelect">🏅 選擇獎項：</label>
+                    <select id="awardSelect" class="form-select" style="max-width: 300px; display:inline-block">
+                        <option value="最佳父親">最佳父親</option>
+                        <option value="冠軍媽媽">冠軍媽媽</option>
+                        <option value="超級阿嬤">超級阿嬤</option>
+                        <option value="神力阿公">神力阿公</option>
+                        <option value="最乖巧小朋友">最乖巧小朋友</option>
+                        <option value="模範學生">模範學生</option>
+                        <option value="老公疼我">老公疼我</option>
+                        <option value="老婆愛我">老婆愛我</option>
+                        <option value="家中大王">家中大王</option>
+                        <option value="一家之煮">一家之煮</option>
+                        <option value="一家之珠">一家之珠</option>
+                        <option value="天煮教">天煮教</option>
+                        <option value="最佳媽煮">最佳媽煮</option>
+                        <option value="最佳煮夫">最佳煮夫</option>
+                    </select>
+                    <button id="generateAwardBtn" class="btn btn-primary ms-2">✨ 產生獎狀</button>
+                    <button id="printAwardBtn" class="btn btn-success ms-2">🖨️ 列印獎狀</button>
+                    <label for="borderStyle">框線樣式：</label>
+                    <select id="borderStyle" class="form-select" style="max-width: 200px; display: inline-block;">
+                        <option value="classic">經典雙線</option>
+                        <option value="rounded">圓角柔線</option>
+                        <option value="dashed">虛線框</option>
+                        <option value="gradient">漸層框</option>
+                    </select>
+                    <button id="exportAwardBtn" class="btn btn-warning ms-2">📸 另存圖檔</button>
+                </div>
+
+                <div id="awardCard" class="award-card" contenteditable="true">
+                    <!-- 動態顯示獎狀內容 -->
+                    <h2 id="awardTitle">🏆 榮譽獎狀</h2>
+                    <h1 id="awardName">最佳父親</h1>
+                    <p id="awardText">
+                        特頒此獎狀予《最佳父親》<br>
+                        總是堅強而溫暖，用沉默守護家人，用雙手撐起愛的天空。<br>
+                        家庭中的定海神針，世界級耐力選手。
+                    </p>
+                    <img id="awardLogo" src="/icons/gold-seal.png" alt="Logo" style="width:80px; margin-bottom:1rem;">
+                    <img id="awardLogo" src="/icons/gold-seal.png" alt="Logo" style="width:80px; margin-bottom:1rem;">
+                    <img id="awardLogo" src="/icons/gold-seal.png" alt="Logo" style="width:80px; margin-bottom:1rem;">
+                    <img id="awardLogo" src="/icons/gold-seal.png" alt="Logo" style="width:80px; margin-bottom:1rem;">
+                    <img id="awardLogo" src="/icons/gold-seal.png" alt="Logo" style="width:80px; margin-bottom:1rem;">
+                    <p id="award-Signer" contenteditable="true">體驗活動主辦單位</p>
+                    <p id="awardDate" contenteditable="true">2025-08-08</p>
+
+                </div>
+            </div>
+            <div class="row mb-3 justify-content-center"></div>
+
+            <!--呼吸冥想-->
+            <div class="tab-pane fade" id="tab-breath">
+                <div class="container py-4">
+                    <h1 id="breathDisplay" class="text-primary mt-3">Stopped</h1>
+                    <div id="breathSection" class="row justify-content-center align-items-start">
+                        <!-- 左欄：功能設定 -->
+                        <div class="breath-settings mx-auto" style="max-width: 360px;">
+                            <div class="mb-3">
+                                <label class="form-label">選擇節奏</label>
+                                <select id="breathPattern" class="form-select">
+                                    <option>x1 - 4, 7, 8</option>
+                                    <option>x1.5 - 6, 11, 12</option>
+                                    <option>x2 - 8, 14, 16</option>
+                                    <option>x2.5 - 10, 18, 20</option>
+                                    <option>x3 - 12, 21, 24</option>
+                                    <option>x3.5 - 14, 25, 28</option>
+                                    <option>x4 - 16, 28, 32</option>
+                                    <option>x4.5 - 18, 32, 36</option>
+                                    <option>x5 - 20, 35, 40</option>
+                                    <option>x5.5 - 22, 39, 44</option>
+                                    <option>x6 - 24, 42, 48</option>
+                                    <option>x6.5 - 26, 46, 52</option>
+                                    <option>x7 - 28, 49, 56</option>
+                                    <option>x7.5 - 30, 53, 60</option>
+                                    <option>x8 - 32, 56, 64</option>
+                                    <option>x8.5 - 34, 60, 68</option>
+                                    <option>x9 - 36, 63, 72</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">選擇時間</label>
+                                <select id="breathDuration" class="form-select">
+                                    <option>Keep on going</option>
+                                    <option>3 mins only</option>
+                                    <option>5 mins only</option>
+                                    <option>10 mins only</option>
+                                    <option>20 mins only</option>
+                                    <option>30 mins only</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">背景音樂</label>
+                                <select id="musicSelect" class="form-select">
+                                    <option>無背景音樂</option>
+                                    <option>古琴</option>
+                                    <option>白噪音</option>
+                                    <option>流水聲</option>
+                                    <option>風鈴聲</option>
+                                    <option>森林聲</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="volumeSlider" class="form-label">音量</label>
+                                <input type="range" id="volumeSlider" class="form-range" min="0" max="1" step="0.01"
+                                    value="0.5">
+                            </div>
+
+                            <div class="mb-3 text-center">
+                                <button id="startBreathBtn" class="btn btn-success me-2">開始</button>
+                                <button id="stopBreathBtn" class="btn btn-danger" disabled>結束</button>
+                            </div>
+                        </div>
+
+                        <!-- 右欄：呼吸動畫與提示 -->
+                        <div class="col-md-5 text-center mb-4">
+                            <div class="breath-visual-container">
+                                <div class="breath-circle"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--計分板-->
+            <div class="tab-pane fade" id="tab-scoreboard">
+                <div class="container py-4" id="scoreboardContainer">
+
+                    <div class="mb-3">
+                        <input id="teamInput" type="text" class="form-control d-inline-block me-2"
+                            placeholder="輸入隊伍或選手名稱">
+                        <button id="addTeamBtn" class="btn btn-primary">新增</button>
+                        <button id="resetAllBtn" class="btn btn-secondary">全部歸零</button>
+                        <button id="exportJsonBtn" class="btn btn-success">匯出 JSON</button>
+                        <label class="btn btn-info text-white mb-0">
+                            匯入 JSON
+                            <input id="importJsonInput" type="file" accept=".json" hidden>
+                        </label>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="scoreboardTable" class="table table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>名稱</th>
+                                    <th>分數</th>
+                                    <th colspan="4">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreboardBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!--碼表-->
+            <div class="tab-pane fade" id="tab-stopwatch">
+                <div id="stopwatchContainer">
+                    <h3 class="mb-4">⏱️ 碼表計時器</h3>
+
+                    <div id="stopwatchDisplay">00:00.00</div>
+
+                    <div id="stopwatchButtons">
+                        <button id="startStopBtn" class="btn btn-success">開始</button>
+                        <button id="lapBtn" class="btn btn-primary">圈數</button>
+                        <button id="resetBtn" class="btn btn-danger">重設</button>
+                    </div>
+
+                    <ul id="lapList" class="mt-3"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buy Me a Coffee Support -->
+        <div class="support-footer mt-4 mb-4 text-center">
+            <hr>
+            <p class="text-muted small">喜歡這個工具嗎？可以請我喝杯咖啡支持開發！</p>
+            <a href="https://www.buymeacoffee.com/javacpc3" target="_blank" class="bmc-btn">
+                <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 40px !important;width: 145px !important;" >
+            </a>
+        </div>
+
+        <!-- 隱藏的檔案輸入 -->
+        <input type="file" id="fileInput" accept=".json" style="display:none;">
+
+        <!-- ===== 刮刮樂主頁籤 ===== -->
+        <div class="tab-pane fade" id="tab-scratch">
+
+            <!-- 遊玩模式 -->
+            <div id="scratchPlayView">
+                <!-- 控制列 -->
+                <div class="mb-2 d-flex flex-wrap align-items-center gap-2">
+                    <button id="scratchEditModeBtn" class="btn btn-secondary btn-sm">✏️ 編輯模式</button>
+                    <div class="vr"></div>
+                    <label>行：</label><input type="number" id="scratchRows" class="form-control" style="width:80px"
+                        value="3">
+                    <label>列：</label><input type="number" id="scratchCols" class="form-control" style="width:80px"
+                        value="3">
+                    <button id="scratchBuildGridBtn" class="btn btn-outline-primary btn-sm">產生格子</button>
+                    <button id="scratchFillRandomBtn" class="btn btn-info btn-sm">隨機填入項目</button>
+                    <button id="scratchRevealAllBtn" class="btn btn-warning btn-sm">全部揭露</button>
+                    <button id="scratchResetBtn" class="btn btn-outline-dark btn-sm">重置遮罩</button>
+                </div>
+                <!-- 方塊區 -->
+                <div id="scratchGrid" class="scratch-grid"></div>
+            </div>
+
+            <!-- 編輯模式 -->
+            <div id="scratchEditView" style="display:none;">
+                <div class="mb-2">
+                    <button id="scratchReturnBtn" class="btn btn-warning btn-sm">⬅ 返回刮刮樂</button>
+                    <button id="scratchExportBtn" class="btn btn-success btn-sm">匯出 JSON</button>
+                    <label class="btn btn-outline-secondary btn-sm mb-0">
+                        匯入 JSON <input id="scratchImportInput" type="file" accept=".json" hidden>
+                    </label>
+                </div>
+
+                <h5>刮刮樂項目維護</h5>
+                <table class="table table-bordered table-sm align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>標題</th>
+                            <th>內容</th>
+                            <th>圖片URL</th>
+                            <th>權重</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scratchEditBody"></tbody>
+                </table>
+                <button id="scratchAddItemBtn" class="btn btn-secondary btn-sm">新增項目</button>
+                <button id="scratchSaveItemsBtn" class="btn btn-primary btn-sm">儲存到瀏覽器</button>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <div id="fireworks-container"></div>
+    <!-- 全螢幕卡片展示 -->
+    <div id="cardFullscreen" class="card-fullscreen-overlay" style="display:none;">
+        <div class="card-fullscreen-content">
+            <span id="closeFullscreen" class="close-btn">✖</span>
+            <div id="fullscreenText"></div>
+        </div>
+    </div>
+
+    <div id="fireworks"></div>
+    <!-- JS 檔案 -->
+    <script src="/js/popup.js"></script>
+    <script src="/js/card.js"></script>
+    <script src="/js/courses.js"></script>
+    <script src="/js/dice.js"></script>
+    <script src="/js/wheel.js"></script>
+    <script src="/js/cafe.js"></script>
+    <script src="/js/game.js"></script>
+    <script src="/js/firework.js"></script>
+    <script src="/js/backgammon.js"></script>
+    <script src="/js/sign.js"></script>
+    <script src="/js/html2canvas.min.js"></script>
+    <script src="/js/award.js"></script>
+    <script src="/js/meditbreath.js"></script>
+    <script src="/js/scoreboard.js"></script>
+    <script src="/js/stopwatch.js"></script>
+    <script src="/js/scratch.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

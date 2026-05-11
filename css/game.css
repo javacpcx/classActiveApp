@@ -1,0 +1,381 @@
+.player-icon-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    height: 90%;
+    gap: 2px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.player-icon {
+    font-size: 1.2rem;
+    padding: 2px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.board-cell {
+    position: relative; /* 確保子元素絕對定位正確 */
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.8);
+    transition: transform 0.2s;
+}
+
+.board-cell .cell-num {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.board-cell:hover {
+    transform: scale(1.05);
+}
+
+.board-cell .event {
+    font-size: 1.3em;
+    /* 事件圖案稍大 */
+    margin-top: 3px;
+}
+
+.board-cell.active-cell {
+    background: linear-gradient(135deg, #ffe680, #ffd24d);
+    /* 鮮明底色 */
+    transform: scale(1.25);
+    /* 放大 1.25 倍 */
+    border: 3px solid #ff9500;
+    /* 外框高亮 */
+    box-shadow: 0 0 12px rgba(255, 149, 0, 0.7);
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.board-cell.other-player-cell {
+    background: linear-gradient(135deg, #ffd6e7, #ffb3cc);
+    /* 粉紅系 */
+    transform: scale(1.15);
+    /* 略放大，但沒那麼大 */
+    border: 2px solid #ff6699;
+    box-shadow: 0 0 8px rgba(255, 102, 153, 0.6);
+    transition: all 0.3s ease;
+    z-index: 3;
+}
+
+.card-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.card-content {
+    background: #fff;
+    padding: 20px;
+    width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes popupFade {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 玩家1的底色 */
+.board-cell.player-cell-1 {
+    background: linear-gradient(135deg, #fff176, #ffd54f);
+    transform: scale(1.25);
+    border: 3px solid #fbc02d;
+    box-shadow: 0 0 12px rgba(251, 192, 45, 0.7);
+    z-index: 5;
+}
+
+/* 玩家2的底色 */
+.board-cell.player-cell-2 {
+    background: linear-gradient(135deg, #81c784, #66bb6a);
+    transform: scale(1.25);
+    border: 3px solid #388e3c;
+    box-shadow: 0 0 12px rgba(129, 199, 132, 0.7);
+    z-index: 5;
+}
+
+/* 玩家3的底色 */
+.board-cell.player-cell-3 {
+    background: linear-gradient(135deg, #64b5f6, #42a5f5);
+    transform: scale(1.25);
+    border: 3px solid #1e88e5;
+    box-shadow: 0 0 12px rgba(66, 165, 245, 0.7);
+    z-index: 5;
+}
+
+/* 玩家4的底色 */
+.board-cell.player-cell-4 {
+    background: linear-gradient(135deg, #f48fb1, #f06292);
+    transform: scale(1.25);
+    border: 3px solid #ec407a;
+    box-shadow: 0 0 12px rgba(240, 98, 146, 0.7);
+    z-index: 5;
+}
+
+/* 玩家5的底色 */
+.board-cell.player-cell-5 {
+    background: linear-gradient(135deg, #a1887f, #8d6e63);
+    transform: scale(1.25);
+    border: 3px solid #5d4037;
+    box-shadow: 0 0 12px rgba(141, 110, 99, 0.7);
+    z-index: 5;
+}
+
+/* 玩家6的底色 */
+.board-cell.player-cell-6 {
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+    transform: scale(1.25);
+    border: 3px solid #ec407a;
+    box-shadow: 0 0 12px rgba(244, 143, 177, 0.7);
+    z-index: 5;
+}
+
+
+#boardContainer {
+    position: relative;
+    /* 讓絕對定位的格子依附 */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #dfffe0, #b3e5fc);
+    overflow: hidden;
+
+}
+
+.popup-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.board-cell[data-event="猛獸"] {
+    background: rgba(255, 100, 100, 0.8) !important;
+    color: white;
+}
+
+.board-cell[data-event="斷橋"] {
+    background: rgba(200, 150, 100, 0.8) !important;
+}
+
+.board-cell[data-event="沙坑"] {
+    background: rgba(255, 220, 150, 0.9) !important;
+}
+
+.board-cell[data-event="瀑布"] {
+    background: rgba(150, 200, 255, 0.85) !important;
+}
+
+.board-cell[data-event="溪流"] {
+    background: rgba(120, 180, 255, 0.85) !important;
+}
+
+#gameControl {
+    position: fixed;
+    /* 建議用 fixed 讓它跟著畫面 */
+    top: 60px;
+    left: 60px;
+    background: rgb(232, 136, 214);
+    padding: 25px;
+    /* ✅ 加大 padding */
+    min-width: 300px;
+    /* ✅ 固定最小寬度 */
+    transform: scale(1.3);
+    /* ✅ 整體放大 1.3 倍 */
+    border-radius: 15px;
+    font-size: 1.4rem;
+    /* ✅ 字體加大 */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    z-index: 3000;
+    cursor: move;
+    transition: transform 0.2s ease;
+}
+
+#gameControl button {
+    font-size: 1.3rem;
+    /* ✅ 按鈕字體放大 */
+    padding: 12px 20px;
+    /* ✅ 按鈕本身也加大 */
+}
+
+/* ✅ hover 時再放大一點有互動感 */
+#gameControl:hover {
+    transform: scale(1.4);
+}
+
+#playerStatus {
+    position: absolute;
+    top: 200px;
+    left: 60px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 15px;
+    z-index: 2500;
+    max-width: 220px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+}
+
+#playerStatus .status-entry {
+    margin-bottom: 8px;
+    padding: 6px;
+    border-left: 5px solid gray;
+    border-radius: 4px;
+}
+
+#playerStatus .status-entry.player-0 {
+    border-color: pink;
+}
+
+#playerStatus .status-entry.player-1 {
+    border-color: #ff5252;
+}
+
+#playerStatus .status-entry.player-2 {
+    border-color: #42a5f5;
+}
+
+#playerStatus .status-entry.player-3 {
+    border-color: #66bb6a;
+}
+
+#playerStatus .status-entry.player-4 {
+    border-color: #ab47bc;
+}
+
+#playerStatus .status-entry.player-5 {
+    border-color: brown;
+}
+
+.board-cell .player-color-0 {
+    border: 2px solid pink;
+    border-radius: 50%;
+}
+
+.board-cell .player-color-1 {
+    border: 2px solid #ff5252;
+    border-radius: 50%;
+}
+
+.board-cell .player-color-2 {
+    border: 2px solid #42a5f5;
+    border-radius: 50%;
+}
+
+.board-cell .player-color-3 {
+    border: 2px solid #66bb6a;
+    border-radius: 50%;
+}
+
+.board-cell .player-color-4 {
+    border: 2px solid #ab47bc;
+    border-radius: 50%;
+}
+
+.board-cell .player-color-5 {
+    border: 2px solid brown;
+    border-radius: 50%;
+}
+
+
+
+.board-cell span[class*="player-color-"] {
+    display: inline-block;
+    padding: 2px 6px;
+    background: white;
+}
+
+
+/* 美化棋盤背景 */
+#gameBoard {
+    background: url("https://i.imgur.com/2kB4A9C.png") no-repeat center center;
+    background-size: cover;
+    position: relative;
+}
+
+/* 可拖曳視窗 */
+.player-status {
+    position: fixed;
+    /* 讓它浮在畫面上，可拖曳 */
+    top: 80px;
+    /* 初始位置自行調整 */
+    left: 24px;
+    max-width: 240px;
+    z-index: 9999;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    overflow: hidden;
+}
+
+/* 標題列＝拖曳手把 */
+.player-status .ps-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: linear-gradient(90deg, #f8fafc, #eef2ff);
+    border-bottom: 1px solid #e5e7eb;
+    cursor: move;
+    /* 視覺提示可拖曳 */
+    user-select: none;
+    /* 拖曳時不要選字 */
+}
+
+.player-status .ps-header .ps-sub {
+    opacity: .6;
+}
+
+.player-status .ps-body {
+    padding: 8px;
+    max-height: 60vh;
+    /* 避免太長 */
+    overflow: auto;
+    scrollbar-width: thin;
+}

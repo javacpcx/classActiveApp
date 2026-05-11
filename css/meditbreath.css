@@ -1,0 +1,97 @@
+/* === Updated meditbreath.css === */
+
+#breathDisplay {
+    text-align: center;
+    
+    font-weight: bold;
+    margin-top: 20px;
+    color: #1976d2;
+}
+
+.breath-settings {
+    min-width: 300px;
+    max-width: 360px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.breath-circle-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-left: 0;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.breath-visual-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* 原本是 center 或 flex-end，改為靠左對齊 */
+  justify-content: center;
+}
+
+
+.breath-circle {
+  width: 280px;
+  height: 280px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #bde4e4, #30b0b0);
+  box-shadow: 0 0 30px rgba(0, 200, 200, 0.4);
+}
+
+
+.breath-circle.inhale {
+    transform: scale(1.25);
+}
+
+.breath-circle.hold {
+    transform: scale(1.25);
+}
+
+.breath-circle.exhale {
+    transform: scale(1);
+}
+
+#breathPattern,
+#musicSelect,
+#breathDuration,
+#volumeSlider {
+    font-size: 1rem;
+    text-align: center;
+    display: inline-block;
+    width: 48%;
+    margin: 0 1%;
+}
+
+.btn {
+    font-size: 1rem;
+    padding: 0.5rem 1.2rem;
+}
+
+.form-range {
+    width: 60%;
+    margin: 0 auto;
+    display: block;
+}
+
+#breathSection {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 64px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.breath-right {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}

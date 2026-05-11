@@ -1,0 +1,59 @@
+.wheel-container {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  margin: 20px auto;
+  border-radius: 50%;
+}
+
+.wheel-arrow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 40px solid red;
+  /* 箭頭顏色 */
+  z-index: 10;
+}
+
+#spinWheelBtn {
+  width: 200px;
+  height: 100px;
+  font-size: 28px;
+  font-weight: bold;
+  border-radius: 15px;
+}
+
+.wheel-layout {
+  display: flex;
+  justify-content: center;
+  /* 整體置中 */
+  align-items: center;
+  /* 垂直置中 */
+  gap: 10px;
+  /* 輪盤和按鈕之間的距離 (原本 40px 改成 10px) */
+}
+
+/* 顯示結果文字 */
+.result-text {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #ff0000 !important;
+  margin-top: 20px;
+}
+
+@media (max-width: 680px) {
+  .wheel-layout {
+    flex-direction: column;
+  }
+
+  #spinWheelBtn {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}

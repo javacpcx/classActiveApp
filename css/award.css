@@ -1,0 +1,105 @@
+/* award.css */
+
+.award-card {
+    border: 8px double #a52a2a;
+    padding: 40px;
+    margin: 30px auto;
+    background-color: #fff9f0;
+    color: #000;
+    max-width: 800px;
+    font-family: "DFKai-SB", "標楷體", serif;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.award-card h1 {
+    font-size: 3rem;
+    color: #b22222;
+    margin: 1rem 0;
+}
+
+.award-card h2 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: 3px;
+    color: #a52a2a;
+}
+
+.award-card p {
+    font-size: 1.3rem;
+    line-height: 2;
+    margin: 1.5rem 0;
+}
+
+.award-sign {
+    margin-top: 40px;
+    font-size: 1.1rem;
+    font-style: italic;
+    text-align: right;
+}
+
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .award-card,
+    .award-card * {
+        visibility: visible;
+    }
+
+    .award-card {
+        border: 10px solid transparent;
+        border-radius: 25px;
+        background-clip: padding-box;
+        padding: 40px;
+        margin: 30px auto;
+        background-color: #fff9f0;
+        color: #000;
+        max-width: 800px;
+        font-family: "DFKai-SB", "標楷體", serif;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+        position: relative;
+        background-image: linear-gradient(white, white), radial-gradient(circle, #a52a2a, #f08080);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+    }
+
+}
+
+.award-card h2::before {
+    content: \"🏆\";
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* 預設：classic */
+.award-card.style-classic {
+    border: 8px double #a52a2a;
+    border-radius: 0;
+}
+
+/* 圓角 */
+.award-card.style-rounded {
+    border: 6px solid #d2691e;
+    border-radius: 25px;
+}
+
+/* 虛線 */
+.award-card.style-dashed {
+    border: 5px dashed #8b0000;
+    border-radius: 10px;
+}
+
+/* 漸層 */
+.award-card.style-gradient {
+  border: 6px solid #fff;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 0 10px #ff9966, 0 0 0 20px #ff5e62;
+}
+
+

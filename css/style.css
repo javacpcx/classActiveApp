@@ -1,0 +1,176 @@
+.brand-link:hover .brand-en {
+    color: #ff00ff !important;
+}
+
+/* ===================== */
+/*  Dark Mode 全域強化   */
+/* ===================== */
+body.dark-mode {
+    background-color: #0b0b0b !important;
+    color: #e6e6e6 !important;
+}
+
+/* 主要容器與頁籤區塊 */
+body.dark-mode .container,
+body.dark-mode .tab-content,
+body.dark-mode .tab-pane {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+/* Navbar 已有覆蓋，保留 */
+body.dark-mode .navbar {
+    background-color: #1c1c1c !important;
+}
+
+/* Pills/Tabs 按鈕（未選 & 選中） */
+body.dark-mode .nav-tabs .nav-link,
+body.dark-mode .nav-pills .nav-link {
+    background: #161616 !important;
+    color: #cfcfcf !important;
+    border: 1px solid #2a2a2a !important;
+}
+
+body.dark-mode .nav-tabs .nav-link.active,
+body.dark-mode .nav-pills .nav-link.active {
+    background: #242424 !important;
+    color: #fff !important;
+    border-color: #3a3a3a !important;
+}
+
+/* 表格：底、邊框、表頭 */
+body.dark-mode .table {
+    color: #eaeaea !important;
+    background: #121212 !important;
+    border-color: #2f2f2f !important;
+}
+
+body.dark-mode .table thead th {
+    background: #1e1e1e !important;
+    color: #f0f0f0 !important;
+    border-color: #333 !important;
+}
+
+body.dark-mode .table td,
+body.dark-mode .table th {
+    border-color: #333 !important;
+    background: #151515 !important;
+}
+
+/* 表單元件 */
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode .form-control-plaintext {
+    background-color: #121212 !important;
+    color: #e6e6e6 !important;
+    border-color: #333 !important;
+}
+
+body.dark-mode .form-control::placeholder {
+    color: #9a9a9a !important;
+}
+
+/* 次要區塊/卡片/列表 */
+body.dark-mode .list-group-item,
+body.dark-mode .card,
+body.dark-mode .award-card {
+    background: #141414 !important;
+    color: #e6e6e6 !important;
+    border-color: #2f2f2f !important;
+}
+
+/* Btn 已有覆蓋，但補強 outline 與 hover 對比 */
+body.dark-mode .btn {
+    background-color: #2a2a2a !important;
+    color: #fff !important;
+    border: 1px solid #3a3a3a !important;
+}
+
+body.dark-mode .btn:hover {
+    filter: brightness(1.1);
+}
+
+/* 輸入焦點樣式 */
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    border-color: #555 !important;
+    box-shadow: 0 0 0 0.2rem rgba(120, 120, 120, 0.2) !important;
+}
+
+/* 特定功能區（例：世界咖啡館座位格、棋盤等） */
+body.dark-mode .cafe-seats-container div,
+body.dark-mode .board-grid div {
+    background: #171717 !important;
+    color: #e6e6e6 !important;
+    border-color: #2f2f2f !important;
+}
+
+/* 右側課程列表的列印區在螢幕下也要跟 Dark 一致（不影響列印） */
+body.dark-mode .print-area h4 {
+    color: #fff !important;
+}
+
+/* ========================= */
+/*  Dark Mode：表格高對比   */
+/* ========================= */
+body.dark-mode .table {
+    color: #eaeaea !important;
+    background: #121212 !important;
+    border-color: #2f2f2f !important;
+}
+
+/* 表頭：淺字深底、邊框加深；覆蓋 .table-light */
+body.dark-mode .table thead th,
+body.dark-mode .table-light thead th {
+    background: #1e1e1e !important;
+    color: #ffffff !important;
+    border-color: #3a3a3a !important;
+}
+
+/* 表身儲存格：亮字、深底、邊框加深 */
+body.dark-mode .table tbody td,
+body.dark-mode .table tbody th {
+    color: #eaeaea !important;
+    background: #151515 !important;
+    border-color: #2f2f2f !important;
+}
+
+/* 斑馬紋（若有） */
+body.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #171717 !important;
+}
+
+body.dark-mode .table-striped tbody tr:nth-of-type(even) {
+    background-color: #121212 !important;
+}
+
+/* 連結/小徽章在表格裡也要有對比 */
+body.dark-mode .table a {
+    color: #8ab4ff !important;
+}
+
+body.dark-mode .table .badge {
+    background: #2a2a2a !important;
+    color: #fff !important;
+    border: 1px solid #3a3a3a !important;
+}
+
+/* Support Footer */
+.support-footer hr {
+    border-top: 1px solid #ddd;
+}
+
+body.dark-mode .support-footer hr {
+    border-top: 1px solid #333;
+}
+
+.bmc-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+}
+
+.bmc-btn img {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}

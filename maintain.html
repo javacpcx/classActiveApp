@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課程維護</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-3">
+        <h3 class="text-center">課程維護</h3>
+        <div class="mb-3">
+            <button id="addNewCourse" class="btn btn-primary">新增課程</button>
+            <button id="saveToPerCourse" class="btn btn-success">儲存為 perCourse.json</button>
+            <button id="clearStorage" class="btn btn-danger">清除 Storage</button>
+            <button id="loadCoursesJson" class="btn btn-info">讀取 courses.json</button>
+            <button id="loadPerCourseJson" class="btn btn-secondary">讀取 perCourse.json</button> <!-- 讀取 perCourse.json 按鈕 -->
+            <input type="file" id="fileInput" accept=".json" style="display:none;"> <!-- 隱藏的文件選擇器 -->
+        </div>
+        <table class="table table-bordered" id="maintainCourseList">
+            <thead>
+                <tr>
+                    <th>大類</th>
+                    <th>小類</th>
+                    <th>簡介</th>
+                    <th>備註</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 動態生成課程資料 -->
+            </tbody>
+        </table>
+    </div>
+    <script src="/js/courses.js"></script>
+</body>
+</html>

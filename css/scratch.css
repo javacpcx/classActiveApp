@@ -1,0 +1,64 @@
+/* /css/scratch.css */
+.scratch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+@media (min-width: 768px) {
+    .scratch-grid {
+        grid-template-columns: repeat(4, minmax(160px, 1fr));
+    }
+}
+
+.scratch-card {
+    position: relative;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+    min-height: 140px;
+}
+
+.scratch-content {
+    padding: 12px;
+    text-align: center;
+    color: #000000;
+}
+
+.scratch-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.scratch-mask {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    cursor: grab;
+    z-index: 2;
+}
+
+.scratch-mask canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.scratch-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #0d6efd;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    z-index: 3;
+    /* 提高層級，永遠在遮罩之上 */
+    pointer-events: none;
+    /* 避免阻擋刮除 */
+}

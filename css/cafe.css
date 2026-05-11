@@ -1,0 +1,90 @@
+/* 世界咖啡館座位區 */
+.cafe-seats-container {
+  position: relative;
+  width: 100%;
+  height: 1000px;
+  background: #e6f7ff;
+  border: 1px solid #ccc;
+  overflow: hidden;
+}
+
+/* 座位方框 */
+.cafe-seat {
+  position: absolute;
+  /* 方便自由移動 */
+  width: 60px;
+  height: 60px;
+  background: #4db8ff;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: move;
+  user-select: none;
+  
+}
+
+/* 標示名稱 */
+.label-box {
+  position: absolute;
+  background: #ffd700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: move;
+  user-select: none;
+}
+
+/* 列印樣式，讓背景消失只留座位 */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .cafe-seats-container,
+  .cafe-seats-container * {
+    visibility: visible;
+  }
+
+  .cafe-seats-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+.cafe-seat.selected {
+  outline: 2px solid #ff6600;
+  background: #ffaa66;
+}
+
+.selection-box {
+  position: absolute;
+  border: 2px dashed #3399ff;
+  background: rgba(0, 150, 255, 0.1);
+  pointer-events: none;
+}
+
+/* 框選矩形 */
+.selection-box {
+  position: absolute;
+  border: 2px dashed #007bff;
+  background: rgba(0, 123, 255, 0.1);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 被選中的座位外框 */
+.cafe-seat.selected {
+  border: 2px solid red;
+}
+
+/* 放大效果 */
+.cafe-seat.scaled {
+  transform: scale(1.5);
+  z-index: 2000;
+}
+

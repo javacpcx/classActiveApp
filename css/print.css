@@ -1,0 +1,141 @@
+/* 只在列印時生效 */
+@media print {
+
+    /* 先把頁面全部藏起來，只顯示課程列表區 */
+    body * {
+        visibility: hidden !important;
+    }
+
+    #course-ops .print-area,
+    #course-ops .print-area * {
+        visibility: visible !important;
+    }
+
+    /* 讓課程列表鋪滿頁面，避免左右空白 */
+    #course-ops .print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 12mm !important;
+        background: #fff !important;
+    }
+
+    /* 頁邊距與紙張大小（A4） */
+    @page {
+        size: A4;
+        margin: 10mm 8mm 12mm 8mm;
+    }
+
+    /* 標題樣式（左上） */
+    #course-ops .print-area h4 {
+        margin: 0 0 6mm 0 !important;
+        font-weight: 700 !important;
+        font-size: 18pt !important;
+        color: #222 !important;
+    }
+
+    /* === 關鍵：強制表格顯示模型，避免被任何樣式改成 block/inline 排版 === */
+    #course-ops .print-area table {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+    }
+
+    #course-ops .print-area thead {
+        display: table-header-group !important;
+    }
+
+    #course-ops .print-area tbody {
+        display: table-row-group !important;
+    }
+
+    #course-ops .print-area tr {
+        display: table-row !important;
+        page-break-inside: avoid !important;
+    }
+
+    #course-ops .print-area th,
+    #course-ops .print-area td {
+        display: table-cell !important;
+    }
+
+    /* 邊框與底色 */
+    #course-ops .print-area th,
+    #course-ops .print-area td {
+        border: 1px solid #d0d0d0 !important;
+        padding: 6px 10px !important;
+        vertical-align: middle !important;
+        color: #111 !important;
+        background: #fff !important;
+        word-break: break-word !important;
+    }
+
+    #course-ops .print-area thead th {
+        background: #f3f4f6 !important;
+        font-weight: 700 !important;
+        color: #111 !important;
+    }
+
+    /* 欄寬配置：節次 / 大類 / 小類 / 時間 / 備註 */
+    #course-ops .print-area thead th:nth-child(1),
+    #course-ops .print-area tbody td:nth-child(1) {
+        width: 10%;
+    }
+
+    #course-ops .print-area thead th:nth-child(2),
+    #course-ops .print-area tbody td:nth-child(2) {
+        width: 20%;
+    }
+
+    #course-ops .print-area thead th:nth-child(3),
+    #course-ops .print-area tbody td:nth-child(3) {
+        width: 25%;
+    }
+
+    #course-ops .print-area thead th:nth-child(4),
+    #course-ops .print-area tbody td:nth-child(4) {
+        width: 15%;
+        white-space: nowrap !important;
+    }
+
+    #course-ops .print-area thead th:nth-child(5),
+    #course-ops .print-area tbody td:nth-child(5) {
+        width: auto;
+    }
+
+    /* 隱藏最後一欄「操作」 */
+    #course-ops .print-area thead th:last-child,
+    #course-ops .print-area tbody td:last-child {
+        display: none !important;
+    }
+
+    /* 任何表單元素（若未來出現在表格中），列印時轉為純文字風格 */
+    #course-ops .print-area input,
+    #course-ops .print-area textarea,
+    #course-ops .print-area select {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        outline: none !important;
+        width: auto !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font: inherit !important;
+        color: #111 !important;
+    }
+
+    /* 其它不必要元素（保險） */
+    .no-print,
+    .navbar,
+    .nav,
+    .btn,
+    .form-group {
+        display: none !important;
+    }
+}
